@@ -75,6 +75,30 @@ agregarVendedorAction=function(){
   agregarVendedor(vendedor);
   pintarListaVendedores();
 }
+
+buscarVendedor=function(cedula){
+  let posicion;
+  for (let a=0; a<vendedores.length; a++){
+    posicion=vendedores[a];
+    if ( posicion.cedula == cedula){
+      return posicion;
+    }else{
+      return -1;
+    }
+  }
+}
+
+buscarVendedorAction=function(){
+  Cedula=recuperarTexto("txtBuscarCedula");
+  VendedorEnco=buscarVendedor(Cedula);
+  if ( VendedorEnco == -1){
+    mostrarHtmlEnDiv("resultadoBusqueda","El vendedor con dicha cédula no existe");
+    DesahabilitarComponente("btnMover");
+  }else{
+    mostrarHtmlEnDiv("resultadoBusqueda",VendedorEnco.nombre + " " + VendedorEnco.apellido);
+    habilitarComponente("btnMover");
+  }
+}
 // =========================
 // Búsqueda / movimiento
 // =========================
