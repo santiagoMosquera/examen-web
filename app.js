@@ -117,15 +117,28 @@ moverAction=function(){
   let apellido = partes[1];
   let EmpleadoEncontrado = buscarVendedorPorNombres(nombre, apellido);
   if (EmpleadoEncontrado != -1){
+    EmpleadoEncontrado.nivel=calcularNivel(EmpleadoEncontrado.ventas);
     vendedoresVIP.push(EmpleadoEncontrado);
     for (let a=0; a<vendedores.length; a++){
-      if (vendedores[a].cedula === EmpleadoEncontrado.cedula){
+      if (vendedores[a].cedula == EmpleadoEncontrado.cedula){
         vendedores.splice(a,1);
         break;
       }
     }
     pintarListaVendedores();
     pintarListaVendedoresVip();
+  }
+}
+
+calcularNivel=function(ventas){
+  if (ventas>=10 && ventas<=12){
+    return "bronce";
+  }else if(ventas>=13 && ventas<=15){
+    return "plata";
+  }else if(ventas>15){
+    return "oro";
+  }else{
+    return "";
   }
 }
 
