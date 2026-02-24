@@ -37,6 +37,7 @@ pintarListaVendedores=function(){
   mostrarHtmlEnDiv("contenedorIzquierda",contenido);
   TotalVentas=calcularTotalVentas();
   mostrarHtmlEnDiv("totalVentas",TotalVentas);
+  mostrarHtmlEnDiv("contadorVendedores",vendedores.length);
 }
 
 pintarListaVendedoresVip=function(){
@@ -50,12 +51,14 @@ pintarListaVendedoresVip=function(){
     +LisVendedoresVip.nombre + " " + LisVendedoresVip.apellido + " >> nivel: "
     +LisVendedoresVip.nivel +
     "</li>";
+    
   }
-
+  
   contenido += "</ul>";
 
   cmpLista.innerHTML = contenido;
   mostrarHtmlEnDiv("contenedorDerecha",contenido);
+  mostrarHtmlEnDiv("contadorVendedoresVIP",vendedoresVIP.length);
 }
 
 agregarVendedor=function(vendedor){

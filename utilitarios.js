@@ -50,3 +50,8 @@ recuperarTextoDiv = function (idComponente) {
     valorIngresado = componente.innerHTML;
     return valorIngresado;
 }
+recuperarEnteroDiv = function (idComponente) {
+    let valorCaja = recuperarTextoDiv(idComponente);
+    let valorEntero = parseInt(valorCaja);
+    return valorEntero;
+}
