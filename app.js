@@ -35,6 +35,8 @@ pintarListaVendedores=function(){
 
   cmpLista.innerHTML = contenido;
   mostrarHtmlEnDiv("contenedorIzquierda",contenido);
+  TotalVentas=calcularTotalVentas();
+  mostrarHtmlEnDiv("totalVentas",TotalVentas);
 }
 
 pintarListaVendedoresVip=function(){
@@ -142,6 +144,15 @@ calcularNivel=function(ventas){
   }
 }
 
+calcularTotalVentas = function(){
+  let Total = 0; 
+  let VendedorRecu;
+  for (let t = 0; t < vendedores.length; t++){
+    VendedorRecu = vendedores[t]; 
+    Total += VendedorRecu.ventas; 
+  }
+  return Total; 
+}
 
 // =========================
 // Búsqueda / movimiento
