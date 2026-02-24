@@ -14,6 +14,7 @@ let vendedoresVIP = [
 
 inicializar=function(){
   pintarListaVendedores();
+  pintarListaVendedoresVip();
 }
 
 pintarListaVendedores=function(){
@@ -36,7 +37,24 @@ pintarListaVendedores=function(){
   mostrarHtmlEnDiv("contenedorIzquierda",contenido);
 }
 
+pintarListaVendedoresVip=function(){
+  let cmpLista = document.getElementById("listaVendedoresVip");
+  let contenido = "<ul>";
+  let LisVendedoresVip;
+  for ( let a=0; a<vendedoresVIP.length; a++){
+    LisVendedoresVip=vendedoresVIP[a];
 
+    contenido += "<li>"
+    +LisVendedoresVip.nombre + LisVendedoresVip.apellido + " >> nivel: "
+    +LisVendedoresVip.nivel +
+    "</li>";
+  }
+
+  contenido += "</ul>";
+
+  cmpLista.innerHTML = contenido;
+  mostrarHtmlEnDiv("contenedorDerecha",contenido);
+}
 // =========================
 // Búsqueda / movimiento
 // =========================
