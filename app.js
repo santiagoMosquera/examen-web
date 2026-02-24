@@ -45,7 +45,7 @@ pintarListaVendedoresVip=function(){
     LisVendedoresVip=vendedoresVIP[a];
 
     contenido += "<li>"
-    +LisVendedoresVip.nombre + LisVendedoresVip.apellido + " >> nivel: "
+    +LisVendedoresVip.nombre + " " + LisVendedoresVip.apellido + " >> nivel: "
     +LisVendedoresVip.nivel +
     "</li>";
   }
@@ -54,6 +54,26 @@ pintarListaVendedoresVip=function(){
 
   cmpLista.innerHTML = contenido;
   mostrarHtmlEnDiv("contenedorDerecha",contenido);
+}
+
+agregarVendedor=function(vendedor){
+  vendedores.push(vendedor);
+  
+}
+
+agregarVendedorAction=function(){
+  Cedula=recuperarTexto("txtCedula");
+  Nombre=recuperarTexto("txtNombre");
+  Apellido=recuperarTexto("txtApellido");
+  Ventas=recuperarEntero("txtVentas");
+  let vendedor={
+    cedula : Cedula,
+    nombre : Nombre,
+    apellido : Apellido,
+    ventas : Ventas
+  }
+  agregarVendedor(vendedor);
+  pintarListaVendedores();
 }
 // =========================
 // Búsqueda / movimiento
