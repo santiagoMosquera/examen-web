@@ -84,6 +84,7 @@ agregarVendedorAction=function(){
     agregarVendedor(vendedor);
     pintarListaVendedores();
     alert ("Vendedor agregado correctamente");
+    limpiar();
   }
 }
 
@@ -137,6 +138,9 @@ moverAction=function(){
     }
     pintarListaVendedores();
     pintarListaVendedoresVip();
+    DesahabilitarComponente("btnMover"); 
+    mostrarHtmlEnDiv("resultadoBusqueda","");
+    mostrarTextoEnCaja("txtBuscarCedula","");
   }
 }
 
@@ -170,6 +174,15 @@ function limpiarBusqueda() {
   btnMover.disabled = true;
   resultadoBusquedaEl.innerHTML = "<span class='muted'>Sin búsqueda aún</span>";
   telefonoBuscarEl.value = "";
+}
+
+limpiar = function(){
+  mostrarTextoEnCaja("txtCedula","");
+  mostrarTextoEnCaja("txtNombre","");
+  mostrarTextoEnCaja("txtApellido","");
+  mostrarTextoEnCaja("txtVentas","");
+  mostrarTextoEnCaja("txtBuscarCedula","");
+  mostrarHtmlEnDiv("resultadoBusqueda",""); 
 }
 
 
