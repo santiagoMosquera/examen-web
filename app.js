@@ -88,6 +88,17 @@ buscarVendedor=function(cedula){
   }
 }
 
+buscarVendedorPorNombres=function(nombre, apellido){
+  for (let a=0; a<vendedores.length; a++){
+    let posicion = vendedores[a];
+    if (posicion.nombre === nombre && posicion.apellido === apellido){
+      return posicion;
+    }
+  }
+  return -1;
+}
+
+
 buscarVendedorAction=function(){
   Cedula=recuperarTexto("txtBuscarCedula");
   VendedorEnco=buscarVendedor(Cedula);
@@ -99,6 +110,26 @@ buscarVendedorAction=function(){
     habilitarComponente("btnMover");
   }
 }
+moverAction=function(){
+  BusquedaCaja = recuperarTextoDiv("resultadoBusqueda");
+  let partes = BusquedaCaja.split(" ");
+  let nombre = partes[0];
+  let apellido = partes[1];
+  let EmpleadoEncontrado = buscarVendedorPorNombres(nombre, apellido);
+  if (EmpleadoEncontrado != -1){
+    vendedoresVIP.push(EmpleadoEncontrado);
+    for (let a=0; a<vendedores.length; a++){
+      if (vendedores[a].cedula === EmpleadoEncontrado.cedula){
+        vendedores.splice(a,1);
+        break;
+      }
+    }
+    pintarListaVendedores();
+    pintarListaVendedoresVip();
+  }
+}
+
+
 // =========================
 // Búsqueda / movimiento
 // =========================

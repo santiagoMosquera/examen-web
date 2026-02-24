@@ -43,4 +43,10 @@ DesahabilitarComponente = function (idComponente){
     componente = document.getElementById(idComponente);
     componente.disabled=true;
 }
-
+recuperarTextoDiv = function (idComponente) {
+    let componente;
+    let valorIngresado;
+    componente = document.getElementById(idComponente);
+    valorIngresado = componente.innerHTML;
+    return valorIngresado;
+}
