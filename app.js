@@ -71,14 +71,20 @@ agregarVendedorAction=function(){
   Nombre=recuperarTexto("txtNombre");
   Apellido=recuperarTexto("txtApellido");
   Ventas=recuperarEntero("txtVentas");
-  let vendedor={
-    cedula : Cedula,
-    nombre : Nombre,
-    apellido : Apellido,
-    ventas : Ventas
+  let existe = buscarVendedor(Cedula);
+  if (existe != -1){
+    alert ("Ya existe el vendedor con esa cédula, no se puede agregar");
+  }else{
+    let vendedor={
+      cedula : Cedula,
+      nombre : Nombre,
+      apellido : Apellido,
+      ventas : Ventas
+    }
+    agregarVendedor(vendedor);
+    pintarListaVendedores();
+    alert ("Vendedor agregado correctamente");
   }
-  agregarVendedor(vendedor);
-  pintarListaVendedores();
 }
 
 buscarVendedor=function(cedula){
@@ -87,10 +93,9 @@ buscarVendedor=function(cedula){
     posicion=vendedores[a];
     if ( posicion.cedula == cedula){
       return posicion;
-    }else{
-      return -1;
     }
   }
+  return -1;
 }
 
 buscarVendedorPorNombres=function(nombre, apellido){
