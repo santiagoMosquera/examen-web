@@ -13,9 +13,28 @@ let vendedoresVIP = [
 ];
 
 inicializar=function(){
-  
+  pintarListaVendedores();
 }
 
+pintarListaVendedores=function(){
+  let cmpLista = document.getElementById("listaVendedores");
+  let contenido = "<ul>";
+  let LisVendedores;
+  for ( let a=0; a<vendedores.length; a++){
+    LisVendedores=vendedores[a];
+
+    contenido += "<li>"
+    +LisVendedores.cedula + " | "
+    +LisVendedores.nombre + LisVendedores.apellido + " | Ventas: "
+    +LisVendedores.ventas +
+    "</li>";
+  }
+
+  contenido += "</ul>";
+
+  cmpLista.innerHTML = contenido;
+  mostrarHtmlEnDiv("contenedorIzquierda",contenido);
+}
 
 
 // =========================
